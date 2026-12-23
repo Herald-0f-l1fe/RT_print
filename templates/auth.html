@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Регистрация' if registering else 'Вход' }} · Печать в Боталке</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='botalka.css', v=3) }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-line">
+        <a class="brand" href="{{ url_for('index') }}">Печать в Боталке</a>
+        <a class="contact-link" href="https://t.me/Herald_of_life" target="_blank" rel="noopener noreferrer">Telegram · @Herald_of_life</a>
+      </div>
+    </div>
+  </header>
+  <main class="shell auth-page">
+    <section class="panel auth-card">
+      <h1>{{ 'Регистрация' if registering else 'Вход' }}</h1>
+      {% for message in get_flashed_messages() %}
+        <p class="notice" role="status">{{ message }}</p>
+      {% endfor %}
+      <form method="post">
+        <label class="field">Логин
+          <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </label>
+        {% if registering %}<p class="muted hint">В логине можно использовать латинские буквы.</p>{% endif %}
+        <label class="field">Пароль
+          <input name="password" type="password" autocomplete="{{ 'new-password' if registering else 'current-password' }}" required>
+        </label>
+        <button class="primary" type="submit">{{ 'Создать аккаунт' if registering else 'Войти' }}</button>
+      </form>
+      <p class="auth-link"><a href="{{ url_for('login' if registering else 'register') }}">{{ 'Уже есть аккаунт? Войти' if registering else 'Создать аккаунт' }}</a></p>
+    </section>
+  </main>
+</body>
+</html>

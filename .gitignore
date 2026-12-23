@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+/scans/
+/uploads/
+/certs/
+/static/cert.cer
+*.pem
+*.key
