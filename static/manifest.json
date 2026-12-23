@@ -1,9 +1,0 @@
-{
-  "name": "Домашний принт-сервер",
-  "short_name": "Принтер",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#f5f5f5",
-  "theme_color": "#4CAF50",
-  "icons": [{"src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png"}]
-}
